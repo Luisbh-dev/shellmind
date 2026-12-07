@@ -4,7 +4,7 @@
 
 ShellMind 1.1 runs on Windows, macOS and Linux as a desktop app, or on your own server as a web app. It connects to Linux and Windows servers over SSH, to FTP/FTPS and S3-compatible storage, to Windows desktops over RDP, and to the shells and cloud CLIs of your own machine. Credentials stay on the machine that runs ShellMind, encrypted at rest.
 
-![The AI assistant diagnosing a failed systemd service from the evidence ShellMind collected on the server](docs/screenshots/chat-diagnose.png)
+![The AI assistant diagnosing a failed nginx service from the evidence ShellMind collected on the server: the cause, the evidence and a fix ready to run](docs/screenshots/chat-diagnose.png)
 
 - [What's new in 1.1](#whats-new-in-11)
 - [Screenshots](#screenshots)
@@ -29,18 +29,20 @@ ShellMind 1.1 runs on Windows, macOS and Linux as a desktop app, or on your own 
 - **MiniMax M3.1 Flash by default**: the recommended model, preselected in every new chat (M3 stays available as its fallback).
 - **Native pickers replaced**: the group and tag suggestions of the connection form are now the app's own dropdown and list.
 
+![Status page of a DGX Spark: network traffic, the top processes, the GPU details with the processes using its unified memory, filesystems and interfaces](docs/screenshots/status-gpu.png)
+
 Coming from 0.3.x? 1.0 was a rewrite of almost everything since 0.3.3: fleet health, split panes and broadcast input, operations (services, containers, Compose, Kubernetes), the patch center and disk toolkit, built-in Remote Desktop, AI diagnose, multi-exec jobs, the keychain and the audit log. The Features section below covers all of it.
 ## Screenshots
 
 | | |
 |---|---|
-| ![Welcome screen with the servers that need attention and the 1.0 highlights](docs/screenshots/welcome.png) | ![Three terminal panes on one server: a shell, htop and a second shell](docs/screenshots/terminal-split.png) |
+| ![Welcome screen with the servers that need attention, recent connections and the 1.1 highlights](docs/screenshots/welcome.png) | ![Three terminal panes on one server: the status of nginx, the live journal of the API and the disk usage](docs/screenshots/terminal-split.png) |
 | **Welcome**: quick actions, servers that need attention, recent connections. | **Terminal**: split panes, tabs sharing one SSH connection. |
-| ![Status dashboard of a Linux server with CPU, memory, storage, load, history charts and processes](docs/screenshots/status.png) | ![Fleet health board grouped by group, with healthy, warning and unreachable servers](docs/screenshots/fleet.png) |
-| **Status**: live dashboard, history, processes, filesystems. | **Fleet health**: every server at a glance, grouped and sorted by urgency. |
-| ![Operations tab listing systemd services, with a failed service, its properties and its journal](docs/screenshots/operations.png) | ![Patch center listing pending updates per server and the updates of one server](docs/screenshots/patch-center.png) |
+| ![Status dashboard of a DGX Spark with CPU, memory, storage, load, GPU and their history charts](docs/screenshots/status.png) | ![Fleet health board grouped by group, with healthy, warning and unreachable servers](docs/screenshots/fleet.png) |
+| **Status**: live dashboard, GPUs, history, processes, filesystems. | **Fleet health**: every server at a glance, grouped and sorted by urgency. |
+| ![Operations tab listing the Docker containers of a server by Compose project, with their CPU and memory](docs/screenshots/operations.png) | ![Patch center listing pending updates per server and the updates of one server](docs/screenshots/patch-center.png) |
 | **Operations**: services, containers, Compose, images, logs. | **Patch center**: pending updates across the fleet. |
-| ![File manager in the light theme with two files selected](docs/screenshots/files.png) | ![Remote editor with an nginx configuration file in the light theme](docs/screenshots/editor.png) |
+| ![File manager in the light theme with two files selected](docs/screenshots/files.png) | ![Remote editor with an nginx site configuration in the light theme](docs/screenshots/editor.png) |
 | **Files**: SFTP, FTP/FTPS and S3, bulk actions, streamed transfers. | **Editor**: edit remote files in place, with syntax highlighting. |
 | ![Live journal of a server streaming in the Logs view of the Operations tab](docs/screenshots/logs.png) | ![Settings, Appearance section in the light theme with theme, accent color and density options](docs/screenshots/settings-appearance.png) |
 | **Live logs**: the journal, files, containers and Compose, followed live. | **Appearance**: themes, accents, density, terminal schemes. |
