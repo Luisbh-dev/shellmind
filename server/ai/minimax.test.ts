@@ -89,6 +89,17 @@ describe('callMiniMax (streaming)', () => {
         expect(request.body).toMatchObject({ model: 'MiniMax-M3.1-Flash', max_tokens: 16384, output_config: { effort: 'low' } });
     });
 
+    it('sends MiniMax M4 with low effort, never its default "max", and no thinking switch', async () => {
+        mock.queue(streamReply(['ok'], { thinking: 'brief reasoning' }));
+        await expect(callMiniMax(baseRequest({ model: 'MiniMax-M4', onDelta: () => undefined }))).resolves.toEqual({ text: 'ok', stopReason: 'end_turn' });
+
+        const [request] = mock.requests;
+        expect(request.path).toBe(PROXY_PATH);
+        expect(request.body).toMatchObject({ model: 'MiniMax-M4', max_tokens: 16384, output_config: { effort: 'low' }, stream: true });
+        // M4 always thinks: "disabled" is a 400 at MiniMax.
+        expect(request.body).not.toHaveProperty('thinking');
+    });
+
     it.each([['CRLF', '\r\n'], ['CR', '\r']] as const)('parses %s-framed streams', async (_name, lineEnding) => {
         mock.queue(streamReply(['a', 'b', 'c'], { lineEnding }));
         const { deltas, onDelta } = collect();

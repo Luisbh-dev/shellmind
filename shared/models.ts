@@ -34,6 +34,17 @@ export const MODELS: readonly ModelInfo[] = [
         params: { output_config: { effort: "low" } },
         recommended: true
     },
+    // The most capable MiniMax model, slower and dearer than M3.1 Flash. It
+    // always thinks too, and its effort defaults to "max" when unset (minutes
+    // of reasoning on a large task): pinned to "low" like M3.1 Flash.
+    {
+        id: "MiniMax-M4",
+        label: "MiniMax M4",
+        provider: "minimax",
+        fallback: "MiniMax-M3.1-Flash",
+        maxTokens: 16384,
+        params: { output_config: { effort: "low" } }
+    },
     { id: "MiniMax-M3", label: "MiniMax M3", provider: "minimax", fallback: "MiniMax-M3.1-Flash" },
     { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash", provider: "gemini", fallback: "gemini-3.5-flash-lite" },
     { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite", provider: "gemini", fallback: "gemini-3.8-flash" },

@@ -22,8 +22,9 @@ ShellMind 1.1 runs on Windows, macOS and Linux as a desktop app, or on your own 
 
 ## What's new in 1.1
 
-1.1 brings GPU monitoring to the Status page, with support for the NVIDIA DGX Spark. The full list is in [CHANGELOG.md](CHANGELOG.md); the highlights:
+1.1 brings GPU monitoring to the Status page, with support for the NVIDIA DGX Spark, and 1.1.1 adds MiniMax M4. The full list is in [CHANGELOG.md](CHANGELOG.md); the highlights:
 
+- **MiniMax M4** (1.1.1): MiniMax's most capable model, in the model picker, free through the ShellMind proxy like the other MiniMax models. MiniMax M3.1 Flash, faster, stays the default.
 - **GPU usage in Status**: for Linux servers with an NVIDIA driver, a GPU tile (utilization, temperature, power), a history chart, and a card per GPU with the processes using it.
 - **DGX Spark support**: the GB10 shares the system memory and `nvidia-smi` has no memory of its own to report for it. ShellMind shows "Unified memory" rather than a made-up capacity, and lists what each GPU process holds.
 - **MiniMax M3.1 Flash by default**: the recommended model, preselected in every new chat (M3 stays available as its fallback).
@@ -122,7 +123,7 @@ The **Operations** tab of a Linux or Windows server:
 
 ### AI assistant
 
-- **Models**: MiniMax M3.1 Flash (default, recommended) and MiniMax M3; Gemini 3.8 Flash, Gemini 3.5 Flash-Lite and Gemini 4 Argon with your own Gemini API key. A model that fails with a rate limit or overload before answering falls back to its sibling once.
+- **Models**: MiniMax M3.1 Flash (default, recommended), MiniMax M4 (the most capable, slower) and MiniMax M3; Gemini 3.8 Flash, Gemini 3.5 Flash-Lite and Gemini 4 Argon with your own Gemini API key. A model that fails with a rate limit or overload before answering falls back to its sibling once.
 - **MiniMax without a key** goes through the ShellMind proxy, as described in the [legal notice](https://shellmind.app/legal.html#ai-data); **with your own MiniMax key** requests go directly to MiniMax's API. The chat explains which route is used, and what is sent, before the first request.
 - **Context**: the assistant knows the active server, its OS and shell, recent terminal output (known secret formats masked) and the conversation, which is kept per server.
 - **Diagnose and triage**: "Ask AI" on a service, container, pod, selected log lines, the status page or a fleet row collects read-only evidence on the server, shows you every part of it before anything is sent, and the answer comes as cause, evidence and fix. Triage collects failed units, recent errors, kernel and OOM messages, disk, memory, busy processes and listening ports in one go.
@@ -171,10 +172,10 @@ Installers are attached to each [GitHub release](https://github.com/Luisbh-dev/s
 
 | Platform | Package |
 |---|---|
-| Windows 10/11 (x64) | `ShellMind-Setup-1.1.0-x64.exe` (installer) |
-| Linux (x64) | `ShellMind-1.1.0-x86_64.AppImage` and `shellmind_1.1.0_amd64.deb`, for glibc 2.31 or later (Debian 11, Ubuntu 20.04, Fedora, RHEL/Rocky 9 and newer) |
-| macOS, Apple silicon | `ShellMind-1.1.0-arm64.dmg` (or `.zip`) |
-| macOS, Intel | `ShellMind-1.1.0-x64.dmg` (or `.zip`) |
+| Windows 10/11 (x64) | `ShellMind-Setup-1.1.1-x64.exe` (installer) |
+| Linux (x64) | `ShellMind-1.1.1-x86_64.AppImage` and `shellmind_1.1.1_amd64.deb`, for glibc 2.31 or later (Debian 11, Ubuntu 20.04, Fedora, RHEL/Rocky 9 and newer) |
+| macOS, Apple silicon | `ShellMind-1.1.1-arm64.dmg` (or `.zip`) |
+| macOS, Intel | `ShellMind-1.1.1-x64.dmg` (or `.zip`) |
 
 `SHA256SUMS.txt` on the release lists the checksum of every package (`sha256sum -c SHA256SUMS.txt --ignore-missing` in the download folder), and `gh attestation verify <package> --repo Luisbh-dev/shellmind` checks that the release workflow built it.
 

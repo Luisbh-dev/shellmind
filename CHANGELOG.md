@@ -2,6 +2,16 @@
 
 All notable changes to ShellMind are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and ShellMind follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.0.0 on.
 
+## [1.1.1] - 2026-12-07
+
+MiniMax M4 joins the AI models, and the fleet board counts security updates on dnf and yum servers right. Nothing to migrate: update and keep working.
+
+### Added
+- **MiniMax M4**, MiniMax's most capable model, in the model picker of the chat and Settings: free through the ShellMind proxy or with your own MiniMax key, like the other MiniMax models. It always thinks, so ShellMind asks it for a low reasoning effort (its own default is the maximum, which can think for minutes) and gives it the same token budget as M3.1 Flash; MiniMax M3.1 Flash is its fallback. It is slower than M3.1 Flash, which stays the default and recommended model, and a model already chosen is kept.
+
+### Fixed
+- **Security updates on dnf and yum servers** (Rocky, Alma, RHEL, Fedora, CentOS) were counted per advisory instead of per package in the fleet health board, so a package fixed by several advisories counted several times: a Rocky Linux 9 server with 55 security updates showed 104, as many as all its pending updates. The board now counts each package once, as the patch center does, and also reads dnf 5's output.
+
 ## [1.1.0] - 2026-11-21
 
 GPU monitoring in the Status page, with support for the NVIDIA DGX Spark, a new default AI model and two pickers of the connection form that now look like the rest of the app. Nothing to migrate: update and keep working.
@@ -233,6 +243,7 @@ The first stable release: a rewrite of the backend into modules, a new security 
 ### Added
 - First alpha: a web and Electron app with SQLite storage, SSH and PowerShell terminals, SFTP file management, a Windows status view and an AI assistant (Gemini) with Auto-Run.
 
+[1.1.1]: https://github.com/Luisbh-dev/shellmind/releases/tag/v1.1.1
 [1.1.0]: https://github.com/Luisbh-dev/shellmind/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Luisbh-dev/shellmind/releases/tag/v1.0.0
 [0.3.3]: https://github.com/Luisbh-dev/shellmind/commit/ef60ea8567c6c37a62d3480740fe65ebe96325b6

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import {
-    ArrowRight, CircuitBoard, Cpu, FileCode, ListFilter, Plus, Search, Sparkles, TerminalSquare, type LucideIcon
+    ArrowRight, BrainCircuit, CircuitBoard, Cpu, FileCode, ListFilter, Plus, Search, Sparkles, TerminalSquare, type LucideIcon
 } from 'lucide-react';
 import type { ServerSummary } from '@shared/types';
 import { cn } from '@/lib/cn';
@@ -46,6 +46,7 @@ type QuickAction = {
 export const WHATS_NEW_RELEASE = '1.1';
 
 const WHATS_NEW: Array<{ id: string; icon: LucideIcon }> = [
+    { id: 'm4', icon: BrainCircuit },
     { id: 'gpu', icon: CircuitBoard },
     { id: 'spark', icon: Cpu },
     { id: 'model', icon: Sparkles },

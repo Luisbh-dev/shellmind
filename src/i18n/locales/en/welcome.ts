@@ -42,6 +42,7 @@ export default {
     },
     whatsNew: {
         title: 'New in {version}',
+        m4: { title: 'MiniMax M4', text: 'MiniMax\'s most capable model, one pick away in the chat' },
         gpu: { title: 'GPU usage in Status', text: 'Utilization, temperature, power and GPU processes of NVIDIA servers' },
         spark: { title: 'DGX Spark support', text: 'Unified memory understood: no made-up VRAM, just what the machine reports' },
         model: { title: 'MiniMax M3.1 Flash by default', text: 'The recommended model, ready in every new chat' },

@@ -44,6 +44,7 @@ const es: typeof en = {
     },
     whatsNew: {
         title: 'Novedades de la {version}',
+        m4: { title: 'MiniMax M4', text: 'El modelo más capaz de MiniMax, a un clic en el chat' },
         gpu: { title: 'Uso de GPU en Estado', text: 'Uso, temperatura, consumo y procesos de GPU en servidores NVIDIA' },
         spark: { title: 'Compatibilidad con DGX Spark', text: 'Memoria unificada bien entendida: sin VRAM inventada, solo lo que informa el equipo' },
         model: { title: 'MiniMax M3.1 Flash por defecto', text: 'El modelo recomendado, listo en cada chat nuevo' },

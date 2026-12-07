@@ -31,14 +31,24 @@ describe('model catalogue', () => {
             expect(MODELS.find((other) => other.id === model.fallback)?.provider).toBe(model.provider);
         }
         expect(fallbackModelFor('MiniMax-M3')).toBe('MiniMax-M3.1-Flash');
+        expect(fallbackModelFor('MiniMax-M4')).toBe('MiniMax-M3.1-Flash');
         expect(fallbackModelFor('gemini-4-argon')).toBe('gemini-3.8-flash');
         // A retired id falls back like its successor, never to itself.
         expect(fallbackModelFor('MiniMax-M2.7-highspeed')).toBe('MiniMax-M3');
     });
 
-    it('gives the thinking model a larger budget and low effort', () => {
-        expect(maxTokensFor('MiniMax-M3.1-Flash')).toBe(16384);
+    it('gives the always-thinking models a larger budget and low effort', () => {
+        for (const id of ['MiniMax-M3.1-Flash', 'MiniMax-M4']) {
+            expect(maxTokensFor(id)).toBe(16384);
+            expect(findModel(id)?.params).toEqual({ output_config: { effort: 'low' } });
+        }
         expect(maxTokensFor('MiniMax-M3')).toBe(8192);
-        expect(findModel('MiniMax-M3.1-Flash')?.params).toEqual({ output_config: { effort: 'low' } });
+        expect(findModel('MiniMax-M3')?.params).toBeUndefined();
+    });
+
+    it('offers MiniMax M4 without making it the default', () => {
+        expect(findModel('MiniMax-M4')).toMatchObject({ label: 'MiniMax M4', provider: 'minimax' });
+        expect(findModel('MiniMax-M4')?.recommended).toBeUndefined();
+        expect(DEFAULT_MODEL).toBe('MiniMax-M3.1-Flash');
     });
 });
