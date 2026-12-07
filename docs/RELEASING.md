@@ -6,7 +6,7 @@ A release is a version tag. Pushing `vX.Y.Z` runs [`.github/workflows/release.ym
 | --- | --- | --- |
 | Windows installer (NSIS, x64) | `windows-latest` | `ShellMind-Setup-X.Y.Z-x64.exe` |
 | Linux AppImage and deb (x64) | `ubuntu-latest`, in a Debian 11 container | `ShellMind-X.Y.Z-x86_64.AppImage`, `shellmind_X.Y.Z_amd64.deb` |
-| macOS, Apple Silicon (dmg, zip) | `macos-14` | `ShellMind-X.Y.Z-arm64.dmg`, `.zip` |
+| macOS, Apple Silicon (dmg, zip) | `macos-15` | `ShellMind-X.Y.Z-arm64.dmg`, `.zip` |
 | macOS, Intel (dmg, zip) | `macos-15-intel` | `ShellMind-X.Y.Z-x64.dmg`, `.zip` |
 
 Plus `SHA256SUMS.txt` for all of them. The packages carry `package.json`'s version, and the workflow refuses a tag that does not match it.

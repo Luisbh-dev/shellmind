@@ -96,7 +96,8 @@ jobs:
             arch: x64
             packages: release/*.AppImage release/*.deb
           - name: macOS arm64
-            os: macos-14
+            # Apple silicon (GitHub no longer runs macos-14 jobs).
+            os: macos-15
             platform: mac
             arch: arm64
             packages: release/*.dmg release/*.zip
