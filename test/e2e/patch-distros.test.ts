@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import net from 'node:net';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import type { FleetBoard, FleetSnapshot } from '../../shared/fleet';
 import type { MultiExecJob } from '../../shared/multiexec';
 import type { PatchApplyResponse, PatchPreview, PatchScan, PatchScanEvent } from '../../shared/patch';
 import type { AuditEntry } from '../../shared/types';
@@ -74,6 +75,17 @@ function sshBanner(port: number): Promise<boolean> {
 async function json<T>(path: string, init: RequestInit = {}): Promise<{ status: number; body: T }> {
     const res = await server.fetch(path, { ...init, headers: { 'content-type': 'application/json', ...init.headers } });
     return { status: res.status, body: await res.json() as T };
+}
+
+// A fleet health check of one server, as "Check now" runs it.
+async function fleetCheck(id: number): Promise<FleetSnapshot> {
+    const snapshotOf = async () => (await json<{ data: FleetBoard }>('/api/fleet')).body.data.snapshots.find((snapshot) => snapshot.serverId === id);
+    const before = (await snapshotOf())?.checkedAt ?? null;
+    await json('/api/fleet/refresh', { method: 'POST', body: JSON.stringify({ ids: [id] }) });
+    return waitFor(async () => {
+        const snapshot = await snapshotOf();
+        return snapshot && !snapshot.checking && snapshot.checkedAt !== before ? snapshot : null;
+    }, 60_000);
 }
 
 async function saveServer(name: string, port: number, username: string, password: string): Promise<number> {
@@ -155,6 +167,10 @@ describe.skipIf(!ENABLED)('patch center against real distributions (docker)', ()
         const fix = rocky.updates.find((update) => update.security)!;
         expect(fix).toMatchObject({ arch: expect.any(String), current: expect.stringMatching(/el9/), severity: expect.stringMatching(/Critical|Important|Moderate|Low/) });
         expect(rocky.lastUpdateAt).toBeGreaterThan(0);
+        // The fleet check counts the same packages: several advisories for one
+        // package are one security update, not several.
+        const fleet = await fleetCheck(ids.rocky);
+        expect(fleet.metrics?.updates).toMatchObject({ manager: 'dnf', security: rocky.security });
 
         const alpine = scanOf(results, ids.alpine);
         expect(alpine).toMatchObject({ manager: 'apk', privilege: 'sudo', security: null });

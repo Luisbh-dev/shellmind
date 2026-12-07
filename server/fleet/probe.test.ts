@@ -1,8 +1,9 @@
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { LINUX_STATUS_SCRIPT } from "../status/linux";
-import { FLEET_WINDOWS_SCRIPT, fleetLinuxScript, parseFleetLinux, parseFleetWindows, parseRebootLine, parseUpdatesLine } from "./probe";
+import { FLEET_WINDOWS_SCRIPT, SECURITY_PACKAGES_AWK, fleetLinuxScript, parseFleetLinux, parseFleetWindows, parseRebootLine, parseUpdatesLine } from "./probe";
 
 const fixture = (name: string) => fs.readFileSync(fileURLToPath(new URL(`../../test/fixtures/fleet/${name}`, import.meta.url)), "utf8");
 
@@ -27,6 +28,42 @@ describe("fleet Linux script", () => {
         expect(script).toContain("--no-refresh");
         // apk 3 would download indexes older than four hours.
         expect(script).toContain("apk --no-network version -l '<'");
+    });
+});
+
+// The awk the script runs, where the machine running the tests has one.
+const HAS_AWK = spawnSync("awk", ["BEGIN { exit 0 }"]).status === 0;
+const countSecurityPackages = (lines: string[]) =>
+    spawnSync("awk", [SECURITY_PACKAGES_AWK], { input: `${lines.join("\n")}\n`, encoding: "utf8" }).stdout.trim();
+
+describe("fleet count of security updates (dnf, yum)", () => {
+    it("sits in the script between single quotes", () => {
+        expect(SECURITY_PACKAGES_AWK).not.toContain("'");
+        expect(fleetLinuxScript()).toContain(`awk '${SECURITY_PACKAGES_AWK}'`);
+    });
+
+    it.skipIf(!HAS_AWK)("counts each package once, not each advisory line (dnf 4, yum)", () => {
+        expect(countSecurityPackages([
+            "RLSA-2025:23343  Moderate/Sec.  binutils-2.35.2-67.el9_7.1.x86_64",
+            "RLSA-2025:23343  Moderate/Sec.  binutils-gold-2.35.2-67.el9_7.1.x86_64",
+            // An older advisory for the same package.
+            "RLSA-2024:1111   Important/Sec. binutils-2.35.2-43.el9.x86_64",
+            "RLSA-2024:2222   Low/Sec.       openssl-libs-1:3.0.7-27.el9.x86_64",
+            // Another architecture is another package.
+            "RLSA-2024:3333   Moderate/Sec.  openssl-libs-1:3.0.7-25.el9.i686",
+            // yum's footer.
+            "updateinfo list done"
+        ])).toBe("4");
+    });
+
+    it.skipIf(!HAS_AWK)("reads dnf 5's table and its header", () => {
+        expect(countSecurityPackages([
+            "Name               Type     Severity  Package                      Issued",
+            "FEDORA-2024-1a2b3c security Moderate  curl-8.6.0-8.fc40.x86_64     2024-06-01 01:23:45",
+            "FEDORA-2024-4d5e6f security Important curl-8.6.0-9.fc40.x86_64     2024-06-20 02:00:00",
+            "FEDORA-2024-4d5e6f security Important libcurl-8.6.0-9.fc40.x86_64  2024-06-20 02:00:00"
+        ])).toBe("2");
+        expect(countSecurityPackages([])).toBe("0");
     });
 });
 

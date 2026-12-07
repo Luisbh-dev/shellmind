@@ -53,6 +53,18 @@ export const LINUX_REBOOT = [
     "fi"
 ].join("\n");
 
+// awk program: how many packages `updateinfo list --security` names, each
+// counted once. It prints a line per advisory and package (dnf 4 and yum:
+// "ADVISORY Severity/Sec. NEVRA"; dnf 5: a table with the NEVRA in its own
+// column), and one package is often fixed by several advisories, so its lines
+// outnumber the packages. A package is its name and architecture, as in the
+// patch center (nevraKey); header and footer lines name none.
+export const SECURITY_PACKAGES_AWK = [
+    "{ for (i = 2; i <= NF; i++) if ($i ~ /^[A-Za-z0-9_+.-]+-[A-Za-z0-9_.+~^:]+-[A-Za-z0-9_.+~^]+\\.[A-Za-z0-9_]+$/) {",
+    "n = $i; a = n; sub(/.*\\./, \"\", a); sub(/-[^-]*-[^-]*$/, \"\", n); k[n \".\" a] = 1; break } }",
+    "END { c = 0; for (x in k) c++; print c }"
+].join(" ");
+
 // Pending updates from the package cache only, as "<manager> <count>
 // <security or -> <cache mtime, epoch s>". Nothing printed: unknown (no
 // manager, or a cache that was never filled).
@@ -70,7 +82,7 @@ const LINUX_UPDATES = [
     "o=$(t $p -q -C check-update 2>/dev/null); r=$?",
     "if [ $r -eq 0 ] || [ $r -eq 100 ]; then",
     "n=$(printf '%s\\n' \"$o\" | awk '/^Obsoleting/ { exit } NF == 3 && $1 ~ /\\./ { c++ } END { print c + 0 }')",
-    "s=-; si=$(t $p -q -C updateinfo list --security 2>/dev/null) && s=$(printf '%s\\n' \"$si\" | grep -c .)",
+    `s=-; si=$(t $p -q -C updateinfo list --security 2>/dev/null) && s=$(printf '%s\\n' "$si" | awk '${SECURITY_PACKAGES_AWK}')`,
     "echo \"$p $n $s $(stat -c %Y /var/cache/$p 2>/dev/null)\"",
     "fi",
     "elif command -v zypper >/dev/null 2>&1; then",
