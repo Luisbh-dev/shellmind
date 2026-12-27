@@ -23,8 +23,11 @@ updates:
       react:
         patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
     ignore:
-      # Migrations of their own, planned separately: React 19, Tailwind 4, and
-      # ESLint 10 (eslint-plugin-jsx-a11y supports up to ESLint 9).
+      # Migrations of their own, planned separately: React 19, Tailwind 4,
+      # ESLint 10 (eslint-plugin-jsx-a11y supports up to ESLint 9), and
+      # TypeScript 6 and 7 (typescript-eslint 8 supports TypeScript below 6.1).
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "react"
         update-types: ["version-update:semver-major"]
       - dependency-name: "react-dom"
