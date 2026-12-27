@@ -74,7 +74,7 @@ describe('release workflow', () => {
         expect(matrix().map(({ name, os, platform, arch }) => ({ name, os, platform, arch }))).toEqual([
             { name: 'Windows x64', os: 'windows-latest', platform: 'win', arch: 'x64' },
             { name: 'Linux x64', os: 'ubuntu-latest', platform: 'linux', arch: 'x64' },
-            { name: 'macOS arm64', os: 'macos-14', platform: 'mac', arch: 'arm64' },
+            { name: 'macOS arm64', os: 'macos-15', platform: 'mac', arch: 'arm64' },
             { name: 'macOS x64', os: 'macos-15-intel', platform: 'mac', arch: 'x64' },
         ]);
         expect(matrix().map((entry) => entry.packages)).toEqual(['release/*.exe', 'release/*.AppImage release/*.deb', 'release/*.dmg release/*.zip', 'release/*.dmg release/*.zip']);
